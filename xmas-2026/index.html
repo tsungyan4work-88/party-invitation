@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《理性與感性》聖誕之夜 | Sense and Sensibility Christmas Gathering</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Playfair Display / Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0b1914',
+              900: '#12261e',
+              800: '#1b382c',
+              700: '#254b3b',
+            },
+            parchment: {
+              50: '#fdfaf3',
+              100: '#f7f0e1',
+              200: '#ede0c7',
+              300: '#dfd0b0',
+            },
+            gold: {
+              300: '#f3dfa2',
+              400: '#e2c06d',
+              500: '#c89d46',
+              600: '#a37b2c',
+            },
+            burgundy: {
+              600: '#8b2635',
+              700: '#721c29',
+              800: '#58131e',
+            }
+          },
+          fontFamily: {
+            serifTC: ['"Noto Serif TC"', 'serif'],
+            display: ['"Playfair Display"', '"Noto Serif TC"', 'serif'],
+            editorial: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 25px rgba(226, 192, 109, 0.25)',
+            'card-deep': '0 20px 50px rgba(0, 0, 0, 0.55)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 自訂古典捲軸與細節樣式 */
+    body {
+      background-color: #0b1914;
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(37, 75, 59, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(114, 28, 41, 0.22) 0%, transparent 50%);
+      color: #2c221e;
+      overflow-x: hidden;
+    }
+
+    /* 飄雪畫布固定於背景 */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* 羊皮紙質感紋理 */
+    .parchment-texture {
+      background-color: #f7f0e1;
+      background-image: 
+        radial-gradient(rgba(200, 157, 70, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 252, 245, 0.85) 0%, rgba(242, 231, 209, 0.92) 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+
+    /* 金箔邊框與古典雙線框 */
+    .ornate-border {
+      border: 1px solid rgba(200, 157, 70, 0.55);
+      box-shadow: inset 0 0 0 4px #f7f0e1, inset 0 0 0 5px rgba(200, 157, 70, 0.35);
+    }
+
+    /* 蠟封章樣式 */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 35%, #a12b3c 0%, #721c29 65%, #4a0e17 100%);
+      box-shadow: 
+        0 6px 14px rgba(74, 14, 23, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 淡入上浮動畫 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-serifTC antialiased selection:bg-burgundy-700 selection:text-parchment-50 min-h-screen relative">
+
+  <!-- 背景飄雪動畫畫布 -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- 頂部聖誕主題裝飾列（固定中英雙語模式） -->
+  <header class="sticky top-0 z-30 bg-forest-950/85 backdrop-blur-md border-b border-gold-500/25 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-gold-300 text-xs sm:text-sm tracking-widest uppercase">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+        <span>Christmas Edition 2026</span>
+      </div>
+      <div class="text-xs sm:text-sm text-parchment-200/90 font-editorial italic tracking-wider">
+        Sense &amp; Sensibility • 聖誕特映邀請函
+      </div>
+    </div>
+  </header>
+
+  <!-- 主邀請函容器 -->
+  <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 卡片主體 -->
+    <article class="parchment-texture ornate-border rounded-2xl shadow-card-deep overflow-hidden animate-fade-up">
+
+      <!-- 頂部聖誕冬青裝飾橫幅 -->
+      <div class="bg-forest-900 text-gold-300 text-center py-4 px-4 border-b border-gold-500/40 relative">
+        <p class="lang-zh text-xs sm:text-sm tracking-[0.25em] font-medium text-gold-300">
+          誠摯邀請您共度古典聖誕電影之夜
+        </p>
+        <p class="lang-en font-editorial italic text-sm sm:text-base tracking-[0.15em] text-gold-200 mt-0.5">
+          You Are Cordially Invited to a Festive Film &amp; Holiday Gathering
+        </p>
+      </div>
+
+      <!-- 客製化電影海報展示區 -->
+      <div class="p-5 sm:p-8 pb-2">
+        <div class="relative mx-auto max-w-md rounded-xl p-2 sm:p-3 bg-gradient-to-b from-gold-400/40 via-gold-500/20 to-gold-600/40 border border-gold-500/60 shadow-gold-glow">
+          <!-- 四角古典花紋點綴 -->
+          <div class="relative overflow-hidden rounded-lg bg-forest-950 shadow-lg">
+            <img
+              src="poster.jpeg"
+              alt="《理性與感性》聖誕之夜特別版海報 Sense and Sensibility Christmas Poster"
+              class="w-full h-auto object-cover block transition-transform duration-700 hover:scale-[1.02]"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x900/12261e/e2c06d?text=Sense+and+Sensibility+Christmas+2026';"
+            />
+          </div>
+          <!-- 底部聖誕緞帶徽章 -->
+          <div class="mt-3 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-burgundy-700 text-parchment-50 text-xs tracking-wider shadow">
+              <span>🎄</span>
+              <span class="lang-zh">年度限定特映版</span>
+              <span class="lang-en font-editorial italic">Holiday Special Screening</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 標題與引言 -->
+      <section class="px-6 sm:px-10 pt-4 pb-6 text-center">
+        <div class="flex items-center justify-center gap-3 mb-3">
+          <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-gold-600"></span>
+          <span class="text-burgundy-700 text-lg">❄</span>
+          <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-gold-600"></span>
+        </div>
+
+        <h1 class="lang-zh text-2xl sm:text-4xl font-bold text-burgundy-800 tracking-wider leading-snug">
+          《理性與感性》聖誕之夜
+        </h1>
+        <h2 class="lang-en font-display italic text-2xl sm:text-3xl font-semibold text-burgundy-700 mt-1">
+          Sense and Sensibility: Christmas Gathering
+        </h2>
+
+        <div class="mt-5 space-y-2 text-stone-700 leading-relaxed text-sm sm:text-base max-w-lg mx-auto">
+          <p class="lang-zh">
+            在冬夜微雪與暖黃燭光交織的時刻，邀請摯友們齊聚一堂。<br class="hidden sm:inline" />
+            讓我們伴隨著經典英倫浪漫、熱紅酒與節日點心，共度一場充滿笑聲與溫度的聖誕夜。
+          </p>
+          <p class="lang-en font-editorial text-base sm:text-lg italic text-stone-600">
+            Amidst gentle winter snowflakes and warm candlelight, join us for an intimate evening of Regency romance, mulled wine, festive treats, and cherished company.
+          </p>
+        </div>
+      </section>
+
+      <!-- 活動時間與地點資訊卡 -->
+      <section class="px-5 sm:px-10 py-4">
+        <div class="rounded-xl bg-parchment-50/90 border border-gold-500/45 p-5 sm:p-6 shadow-sm space-y-5">
+
+          <!-- 時間資訊 -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pb-4 border-b border-gold-500/25">
+            <div class="w-11 h-11 rounded-xl bg-forest-900 text-gold-300 flex items-center justify-center shrink-0 mx-auto sm:mx-0 shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <div class="text-xs uppercase tracking-widest text-gold-600 font-semibold">
+                <span class="lang-zh">聚會時間</span>
+                <span class="lang-en">Date &amp; Time</span>
+              </div>
+              <div class="lang-zh text-lg sm:text-xl font-bold text-forest-900 mt-0.5">
+                2026 年 12 月 11 日（星期五）19:30
+              </div>
+              <div class="lang-en font-editorial text-lg sm:text-xl font-semibold text-forest-800">
+                Friday, December 11, 2026 at 7:30 PM
+              </div>
+              <p class="text-xs text-stone-500 mt-1">
+                <span class="lang-zh">19:15 開放入場與迎賓熱飲・19:30 準時開演</span>
+                <span class="lang-en">Doors open at 7:15 PM for welcome drinks・Screening starts at 7:30 PM</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- 地點資訊 -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pb-4 border-b border-gold-500/25">
+            <div class="w-11 h-11 rounded-xl bg-burgundy-700 text-parchment-50 flex items-center justify-center shrink-0 mx-auto sm:mx-0 shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <div class="flex items-center justify-center sm:justify-start gap-2">
+                <span class="text-xs uppercase tracking-widest text-gold-600 font-semibold">
+                  <span class="lang-zh">聚會地點</span>
+                  <span class="lang-en">Venue &amp; Location</span>
+                </span>
+              </div>
+              <div id="venue-zh-display" class="lang-zh text-base sm:text-lg font-bold text-forest-900 mt-0.5">
+                中和溫馨小聚・巴頓莊園客廳
+              </div>
+              <div id="venue-en-display" class="lang-en font-editorial text-base sm:text-lg font-semibold text-forest-800">
+                Barton Cottage Living Room・Cozy Gathering in Zhonghe
+              </div>
+              <p id="venue-note-display" class="text-xs text-stone-500 mt-0.5">
+                詳細門牌將於完成報名後私訊通知 / Exact address will be sent upon RSVP
+              </p>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- 著裝與活動亮點 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-lg bg-parchment-100/80 p-3 border border-gold-500/20">
+              <div class="font-bold text-burgundy-800 mb-1">
+                🧣 <span class="lang-zh">聖誕著裝建議</span> <span class="lang-en font-editorial italic">Dress Code</span>
+              </div>
+              <p class="lang-zh text-stone-700">聖誕紅、森林綠、暖金或復古英倫毛衣穿搭</p>
+              <p class="lang-en font-editorial text-stone-600 italic">Festive Red, Forest Green, Warm Gold, or Cozy Vintage Knitwear</p>
+            </div>
+            <div class="rounded-lg bg-parchment-100/80 p-3 border border-gold-500/20">
+              <div class="font-bold text-burgundy-800 mb-1">
+                🍷 <span class="lang-zh">派對小驚喜</span> <span class="lang-en font-editorial italic">Evening Highlights</span>
+              </div>
+              <p class="lang-zh text-stone-700">熱紅酒香料飲、聖誕點心盤與映後交流</p>
+              <p class="lang-en font-editorial text-stone-600 italic">Spiced Mulled Wine, Holiday Platter &amp; Fireside Chat</p>
+            </div>
+          </div>
+
+          <!-- 加入行事曆按鈕列 -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button type="button" onclick="downloadICS()"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-gold-300 font-medium text-sm transition-all shadow hover:shadow-md active:scale-[0.99]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>
+                <span class="lang-zh">加入行事曆 (.ics)</span>
+                <span class="lang-en">Add to Calendar (.ics)</span>
+              </span>
+            </button>
+
+            <a id="google-cal-link" target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-forest-900 border border-gold-500/50 font-medium text-sm transition-all">
+              <svg class="w-4 h-4 text-burgundy-700" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+              </svg>
+              <span>Google Calendar</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 古典分隔線與蠟封徽章 -->
+      <div class="relative py-4 flex items-center justify-center">
+        <div class="w-4/5 h-px bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+        <div class="wax-seal absolute w-12 h-12 rounded-full flex items-center justify-center text-gold-300 font-display font-bold text-base tracking-tighter border border-gold-400/40 select-none">
+          S&amp;S
+        </div>
+      </div>
+
+      <!-- 互動式 RSVP 出席回覆區 -->
+      <section id="rsvp-section" class="px-5 sm:px-10 pt-3 pb-10">
+        <div class="text-center mb-6">
+          <h3 class="lang-zh text-xl sm:text-2xl font-bold text-burgundy-800 tracking-wide">
+            敬請回覆出席意願
+          </h3>
+          <p class="lang-en font-display italic text-xl sm:text-2xl text-burgundy-700">
+            Kindly Reply (RSVP)
+          </p>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            <span class="lang-zh">請於 12 月 8 日前填寫，方便為您準備熱飲與座位</span>
+            <span class="lang-en font-editorial italic">Please respond by December 8th so we may prepare your seat &amp; treats</span>
+          </p>
+        </div>
+
+        <!-- RSVP 表單 -->
+        <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-4 bg-parchment-50/80 border border-gold-500/40 rounded-xl p-5 sm:p-6 shadow-inner">
+
+          <!-- 賓客姓名 -->
+          <div>
+            <label for="guest-name" class="block text-sm font-semibold text-forest-900 mb-1.5">
+              <span class="lang-zh">您的姓名 / 暱稱</span>
+              <span class="lang-en font-editorial text-base">Your Name</span>
+              <span class="text-burgundy-700">*</span>
+            </label>
+            <input type="text" id="guest-name" name="name" required
+              placeholder="例如：瑪麗安 Marianne"
+              class="w-full px-4 py-2.5 rounded-xl border border-gold-500/50 bg-white text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-burgundy-700/40 focus:border-burgundy-700 transition" />
+          </div>
+
+          <!-- 出席意願單選卡片 -->
+          <div>
+            <span class="block text-sm font-semibold text-forest-900 mb-1.5">
+              <span class="lang-zh">出席意願</span>
+              <span class="lang-en font-editorial text-base">Will you attend?</span>
+              <span class="text-burgundy-700">*</span>
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="attending" checked onchange="toggleGuestFields(true)" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border-2 border-gold-500/35 bg-white peer-checked:border-forest-800 peer-checked:bg-forest-900 peer-checked:text-gold-300 transition-all text-center shadow-sm">
+                  <div class="font-bold text-sm">
+                    <span class="lang-zh">🥂 準時赴約</span>
+                    <span class="lang-en">🥂 Joyfully Accepts</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="attendance" value="declined" onchange="toggleGuestFields(false)" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border-2 border-gold-500/35 bg-white peer-checked:border-burgundy-700 peer-checked:bg-burgundy-700 peer-checked:text-parchment-50 transition-all text-center shadow-sm">
+                  <div class="font-bold text-sm">
+                    <span class="lang-zh">💌 遺憾無法參加</span>
+                    <span class="lang-en">💌 Regretfully Declines</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 出席細節（參加時顯示） -->
+          <div id="attending-details" class="space-y-4 transition-all">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- 出席人數 -->
+              <div>
+                <label for="guest-count" class="block text-sm font-semibold text-forest-900 mb-1.5">
+                  <span class="lang-zh">出席人數</span>
+                  <span class="lang-en font-editorial text-base">Number of Guests</span>
+                </label>
+                <select id="guest-count" name="guests"
+                  class="w-full px-4 py-2.5 rounded-xl border border-gold-500/50 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-burgundy-700/40">
+                  <option value="1">1 位 (1 Guest)</option>
+                  <option value="2">2 位 (2 Guests)</option>
+                  <option value="3">3 位 (3 Guests)</option>
+                  <option value="4">4 位 (4 Guests)</option>
+                </select>
+              </div>
+
+              <!-- 飲品或飲食偏好 -->
+              <div>
+                <label for="drink-pref" class="block text-sm font-semibold text-forest-900 mb-1.5">
+                  <span class="lang-zh">飲品偏好</span>
+                  <span class="lang-en font-editorial text-base">Drink Preference</span>
+                </label>
+                <select id="drink-pref" name="drink"
+                  class="w-full px-4 py-2.5 rounded-xl border border-gold-500/50 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-burgundy-700/40">
+                  <option value="熱紅酒 (Mulled Wine)">🍷 經典熱紅酒 (Mulled Wine)</option>
+                  <option value="無酒精熱香料果汁 (Non-Alcoholic Cider)">🍎 無酒精熱蘋果香料飲 (Spiced Cider)</option>
+                  <option value="英式伯爵熱茶 (Earl Grey Tea)">🫖 英式伯爵熱茶 (Earl Grey Tea)</option>
+                  <option value="熱可可棉花糖 (Hot Cocoa)">☕ 濃郁熱可可 (Hot Cocoa)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 給主辦人的話 -->
+          <div>
+            <label for="guest-message" class="block text-sm font-semibold text-forest-900 mb-1.5">
+              <span class="lang-zh">給主辦人的悄悄話 / 飲食禁忌</span>
+              <span class="lang-en font-editorial text-base">Message to Host / Dietary Notes</span>
+            </label>
+            <textarea id="guest-message" name="message" rows="2"
+              placeholder="期待一起過聖誕！如有食物過敏或想點的點心也歡迎留言..."
+              class="w-full px-4 py-2.5 rounded-xl border border-gold-500/50 bg-white text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-burgundy-700/40 transition"></textarea>
+          </div>
+
+          <!-- 送出按鈕 -->
+          <button type="submit" id="rsvp-submit-btn"
+            class="w-full disabled:opacity-60 disabled:cursor-wait py-3.5 px-6 rounded-xl bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-burgundy-800 hover:from-burgundy-700 hover:to-burgundy-700 text-parchment-50 font-bold tracking-wider text-base shadow-lg hover:shadow-xl transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+            <span>✉️</span>
+            <span id="submit-label">送出聖誕邀請回覆 Send RSVP</span>
+          </button>
+        </form>
+
+        <!-- 回覆成功後的確認卡片（預設隱藏） -->
+        <div id="rsvp-confirmation" class="hidden rounded-xl bg-forest-900 text-parchment-50 p-6 border border-gold-500/50 shadow-xl space-y-4">
+          <div class="flex items-center gap-3">
+            <div id="confirm-icon" class="w-10 h-10 rounded-full bg-gold-500 text-forest-950 flex items-center justify-center font-bold text-xl shrink-0">
+              ✓
+            </div>
+            <div>
+              <h4 id="confirm-title" class="text-lg font-bold text-gold-300"></h4>
+              <p id="confirm-subtitle" class="text-xs text-parchment-200"></p>
+            </div>
+          </div>
+
+          <!-- 回覆摘要預覽框 -->
+          <pre id="rsvp-summary-text" class="p-3.5 rounded-lg bg-forest-950/90 border border-gold-500/30 text-xs sm:text-sm text-parchment-100 whitespace-pre-wrap font-serifTC leading-relaxed"></pre>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a id="line-share-link" target="_blank" rel="noopener noreferrer"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b14c] text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <span>傳到 LINE</span>
+            </a>
+
+            <button type="button" onclick="copyRSVPSummary()"
+              class="flex-1 py-2.5 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold text-sm transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span id="copy-btn-label">複製回覆內容 Copy RSVP</span>
+            </button>
+
+            <button type="button" onclick="resetRSVPForm()"
+              class="py-2.5 px-4 rounded-xl bg-forest-800 hover:bg-forest-700 text-parchment-200 text-sm transition">
+              修改回覆 Edit
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 頁尾版權與古典落款 -->
+      <footer class="bg-forest-900 text-parchment-300/80 text-center py-5 px-4 border-t border-gold-500/35 text-xs space-y-1">
+        <p class="font-display italic text-gold-300 text-sm">
+          “It is not time or opportunity that is to determine intimacy;—it is disposition alone.”
+        </p>
+        <p class="text-parchment-300/60">
+          — Jane Austen, <em>Sense and Sensibility</em> • 2026.12.11
+        </p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- 自訂浮動提示框（取代 alert） -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="px-5 py-2.5 rounded-full bg-forest-950 text-gold-300 border border-gold-500/60 shadow-2xl text-sm font-medium flex items-center gap-2">
+      <span>✨</span>
+      <span id="toast-message">操作成功</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. 狀態初始化與活動基本資料設定
+     * =========================================================================
+     */
+    // 貼上 Google Apps Script 部署後的「網頁應用程式網址」（結尾是 /exec）
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyI9Q77nofF0E6QZruXGA0RiUHXdiO_go98OAMcsUq7yKElrqllxfcCo__gQxtuT_aplA/exec';
+
+    const EVENT_CONFIG = {
+      titleZh: '《理性與感性》聖誕之夜',
+      titleEn: 'Sense and Sensibility: Christmas Gathering',
+      startISO: '20261211T193000',
+      endISO: '20261211T223000',
+      venueZh: '中和溫馨小聚・巴頓莊園客廳',
+      venueEn: 'Barton Cottage Living Room・Cozy Gathering in Zhonghe',
+      venueNote: '詳細門牌將於完成報名後私訊通知 / Exact address will be sent upon RSVP'
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGoogleCalendarLink();
+      initSnowfall();
+    });
+
+    /**
+     * =========================================================================
+     * 2. 加入行事曆 (.ics 與 Google Calendar)
+     * =========================================================================
+     */
+    function updateGoogleCalendarLink() {
+      const title = encodeURIComponent(`${EVENT_CONFIG.titleZh} | ${EVENT_CONFIG.titleEn}`);
+      const details = encodeURIComponent(
+        `誠摯邀請您參加《理性與感性》聖誕之夜！\n時間：2026/12/11 (五) 19:30\n地點：${EVENT_CONFIG.venueZh} (${EVENT_CONFIG.venueEn})\n備註：${EVENT_CONFIG.venueNote}`
+      );
+      const location = encodeURIComponent(`${EVENT_CONFIG.venueZh} (${EVENT_CONFIG.venueEn})`);
+      const dates = `${EVENT_CONFIG.startISO}/${EVENT_CONFIG.endISO}`;
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}&ctz=Asia/Taipei`;
+      document.getElementById('google-cal-link').href = url;
+    }
+
+    function downloadICS() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Sense and Sensibility Christmas 2026//TW',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:sense-sensibility-xmas-2026@invitation',
+        'DTSTAMP:20261201T000000Z',
+        'DTSTART:20261211T113000Z',
+        'DTEND:20261211T143000Z',
+        `SUMMARY:${EVENT_CONFIG.titleZh} | ${EVENT_CONFIG.titleEn}`,
+        `LOCATION:${EVENT_CONFIG.venueZh} (${EVENT_CONFIG.venueEn})`,
+        `DESCRIPTION:2026/12/11 (五) 19:30 準時開演！${EVENT_CONFIG.venueNote}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Sense-and-Sensibility-Christmas-2026.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('已下載行事曆檔案 (.ics)');
+    }
+
+    /**
+     * =========================================================================
+     * 3. RSVP 回覆表單（送到 Google Sheet；失敗時改用 LINE 傳給主辦人）
+     * =========================================================================
+     */
+    function toggleGuestFields(isAttending) {
+      const details = document.getElementById('attending-details');
+      if (isAttending) {
+        details.classList.remove('hidden');
+      } else {
+        details.classList.add('hidden');
+      }
+    }
+
+    async function sendToSheet(data) {
+      if (!SCRIPT_URL.startsWith('https://script.google.com/')) return false;
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(data)
+        });
+        return true;
+      } catch (e) {
+        console.warn('RSVP send failed:', e);
+        return false;
+      }
+    }
+
+    async function handleRSVPSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('guest-name').value.trim();
+      if (!name) return;
+
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+      const guests = attendance === 'attending' ? parseInt(document.getElementById('guest-count').value, 10) : 0;
+      const drink = attendance === 'attending' ? document.getElementById('drink-pref').value : '無';
+      const message = document.getElementById('guest-message').value.trim();
+
+      const btn = document.getElementById('rsvp-submit-btn');
+      const btnLabel = document.getElementById('submit-label');
+      btn.disabled = true;
+      btnLabel.textContent = '傳送中… Sending';
+
+      const sent = await sendToSheet({
+        name,
+        attendance: attendance === 'attending' ? '參加' : '不克參加',
+        guests: String(guests),
+        drink,
+        message
+      });
+
+      btn.disabled = false;
+      btnLabel.textContent = '送出聖誕邀請回覆 Send RSVP';
+
+      // 產生文字回執
+      const statusText = attendance === 'attending'
+        ? `🥂 準時赴約 (${guests} 位)`
+        : `💌 遺憾無法參加`;
+
+      const summaryLines = [
+        `🎄【《理性與感性》聖誕之夜 RSVP 回執】`,
+        `📅 時間：2026/12/11 (五) 19:30`,
+        `👤 賓客姓名：${name}`,
+        `✨ 出席意願：${statusText}`,
+        attendance === 'attending' ? `🍷 飲品偏好：${drink}` : null,
+        message ? `💬 留言備註：${message}` : null
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('rsvp-summary-text').textContent = summaryLines;
+      const lineLink = document.getElementById('line-share-link');
+      lineLink.href = 'https://line.me/R/share?text=' + encodeURIComponent(summaryLines);
+      lineLink.classList.toggle('hidden', sent);
+
+      document.getElementById('confirm-icon').textContent = sent ? '✓' : '!';
+      document.getElementById('confirm-title').textContent = sent
+        ? '回覆已送出，謝謝你！ RSVP Received'
+        : '回覆沒有送出成功 Not Sent';
+      document.getElementById('confirm-subtitle').textContent = sent
+        ? '想改答案的話，按「修改回覆」再送一次就好，主辦人會以最後一筆為準。'
+        : '可能是網路不穩。請按「傳到 LINE」，把下面的回執直接傳給主辦人。';
+
+      document.getElementById('rsvp-form').classList.add('hidden');
+      document.getElementById('rsvp-confirmation').classList.remove('hidden');
+
+      showToast(sent ? '感謝你的回覆！RSVP Confirmed' : '請改用 LINE 傳給主辦人');
+    }
+
+    function resetRSVPForm() {
+      document.getElementById('rsvp-confirmation').classList.add('hidden');
+      document.getElementById('rsvp-form').classList.remove('hidden');
+    }
+
+    function copyRSVPSummary() {
+      const text = document.getElementById('rsvp-summary-text').textContent;
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製回執！可貼上傳送給主辦人');
+      } catch (err) {
+        showToast('請手動選取上方文字複製');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const label = document.getElementById('toast-message');
+      label.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * 4. 輕柔飄雪背景動畫 (Responsive Canvas Snowfall)
+     * =========================================================================
+     */
+    function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakeCount = Math.min(65, Math.floor(width / 18));
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.7 + 0.25,
+        speedX: (Math.random() - 0.5) * 0.35,
+        opacity: Math.random() * 0.55 + 0.2
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(247, 240, 225, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.speedX;
+
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        }
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+  </script>
+</body>
+</html>
